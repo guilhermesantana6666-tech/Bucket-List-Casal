@@ -7,7 +7,6 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
     />
 
-    <!-- Configurações para virar App nativo no iPhone (iOS) -->
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta
       name="apple-mobile-web-app-status-bar-style"
@@ -15,10 +14,7 @@
     />
     <meta name="apple-mobile-web-app-title" content="Nossos Planos" />
 
-    <!-- Ícone na tela do iPhone -->
-    <link rel="apple-touch-icon" href="https://pinimg.com" />
-
-    <!-- Conexão com o arquivo CSS -->
+    <link rel="apple-touch-icon" href="icone.png" />
     <link rel="stylesheet" href="style.css" />
 
     <title>Nossos Planos & Rotina</title>
@@ -32,9 +28,8 @@
     <!-- ABA 1: SNOOPY (VIAGENS) -->
     <div id="tab-viagens" class="card active">
       <div class="speech-bubble" style="border-color: #2c3e50">
-        <!-- Troque o src por "snoopy.gif" ou "snoopy.png" se salvar a imagem na pasta -->
         <img
-          src="https://dicebear.com"
+          src="snoopy.gif"
           alt="Snoopy"
           class="char-avatar"
           style="border-color: #2c3e50"
@@ -67,9 +62,8 @@
     <!-- ABA 2: KUROMI (PRÓXIMOS ROLÊS + SORTEADOR) -->
     <div id="tab-roles" class="card">
       <div class="speech-bubble" style="border-color: #6a0dad">
-        <!-- Troque o src por "kuromi.gif" ou "kuromi.png" se salvar a imagem na pasta -->
         <img
-          src="https://dicebear.com"
+          src="kuromi.gif"
           alt="Kuromi"
           class="char-avatar"
           style="border-color: #6a0dad"
@@ -105,9 +99,8 @@
     <!-- ABA 3: HELLO KITTY (METAS & DESEJOS) -->
     <div id="tab-metas" class="card">
       <div class="speech-bubble" style="border-color: #ff69b4">
-        <!-- Troque o src por "kitty.gif" ou "kitty.png" se salvar a imagem na pasta -->
         <img
-          src="https://dicebear.com"
+          src="hellokitty.gif"
           alt="Hello Kitty"
           class="char-avatar"
           style="border-color: #ff69b4"
@@ -146,11 +139,11 @@
       <div id="goalList" class="plan-list"></div>
     </div>
 
-    <!-- ABA 4: ASSISTIR JUNTOS (FILMES & SÉRIES) -->
+    <!-- ABA 4: ASSISTIR JUNTOS (CINEMA) -->
     <div id="tab-assistir" class="card">
       <div class="speech-bubble" style="border-color: #e67e22">
         <img
-          src="https://dicebear.com"
+          src="cinema.jpeg"
           alt="Cinema"
           class="char-avatar"
           style="border-color: #e67e22"
@@ -179,11 +172,11 @@
       <div id="watchList" class="plan-list"></div>
     </div>
 
-    <!-- ABA 5: ANOTAÇÕES DE TRABALHO -->
+    <!-- ABA 5: ANOTAÇÕES DE TRABALHO (KUROMI FOCO) -->
     <div id="tab-trabalho" class="card">
       <div class="speech-bubble" style="border-color: #0d9488">
         <img
-          src="https://dicebear.com"
+          src="trabalhokuromi.jpeg"
           alt="Trabalho"
           class="char-avatar"
           style="border-color: #0d9488"
@@ -218,7 +211,7 @@
       <div id="workList" class="plan-list"></div>
     </div>
 
-    <!-- MENU INFERIOR (5 ABAS) -->
+    <!-- MENU INFERIOR -->
     <nav class="tab-bar">
       <div
         class="tab active"
@@ -274,7 +267,6 @@
       </div>
     </nav>
 
-    <!-- Conexão com o arquivo JavaScript -->
     <script src="script.js"></script>
   </body>
 </html>
