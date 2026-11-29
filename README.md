@@ -2,7 +2,7 @@
 
 Um **Web App (PWA)** interativo e responsivo, desenvolvido para iOS e Android, inspirado nos personagens **Snoopy**, **Kuromi** e **Hello Kitty**. O objetivo é organizar planos futuros, viagens, encontros, metas de casal e anotações do dia a dia de forma leve, divertida e personalizada.
 
-🔗 **Acesse o App online:** [`[Cole aqui o seu link da Vercel]`](https://bucketlistcasal.vercel.app/)
+🔗 **Acesse o App online:** [[`[Cole aqui o seu link da Vercel]`](https://bucketlistcasal.vercel.app/)](https://bucketlistcasal-git-main-projetos-guilhermes.vercel.app/)
 
 ---
 
