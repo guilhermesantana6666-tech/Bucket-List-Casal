@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+
+    <!-- Configurações para virar App nativo no iPhone (iOS) -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Nossos Planos" />
+
+    <!-- Ícone na tela do iPhone -->
+    <link rel="apple-touch-icon" href="https://pinimg.com" />
+
+    <!-- Conexão com o arquivo CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <title>Nossos Planos & Rotina</title>
+  </head>
+  <body>
+    <header>
+      <h1 id="pageTitle">✈️ Próximas Viagens</h1>
+      <p class="subtitle">Nossa Bucket List e rotina organizada</p>
+    </header>
+
+    <!-- ABA 1: SNOOPY (VIAGENS) -->
+    <div id="tab-viagens" class="card active">
+      <div class="speech-bubble" style="border-color: #2c3e50">
+        <!-- Troque o src por "snoopy.gif" ou "snoopy.png" se salvar a imagem na pasta -->
+        <img
+          src="https://dicebear.com"
+          alt="Snoopy"
+          class="char-avatar"
+          style="border-color: #2c3e50"
+        />
+        <div id="snoopySpeech">
+          "Mochila pronta! Para onde vamos voar na nossa próxima aventura?" 🐾✈️
+        </div>
+      </div>
+
+      <div class="form-stack">
+        <input
+          type="text"
+          id="tripDest"
+          placeholder="Destino (Ex: Gramado, Região dos Lagos...)"
+        />
+        <div class="row">
+          <input type="text" id="tripWhen" placeholder="Quando? (Ex: Férias)" />
+          <button
+            class="add-btn"
+            style="background: #2c3e50"
+            onclick="addTrip()"
+          >
+            Salvar
+          </button>
+        </div>
+      </div>
+      <div id="tripList" class="plan-list"></div>
+    </div>
+
+    <!-- ABA 2: KUROMI (PRÓXIMOS ROLÊS + SORTEADOR) -->
+    <div id="tab-roles" class="card">
+      <div class="speech-bubble" style="border-color: #6a0dad">
+        <!-- Troque o src por "kuromi.gif" ou "kuromi.png" se salvar a imagem na pasta -->
+        <img
+          src="https://dicebear.com"
+          alt="Kuromi"
+          class="char-avatar"
+          style="border-color: #6a0dad"
+        />
+        <div id="kuromiSpeech">
+          "Adicione ideias de rolê aqui! Se bater dúvida, eu sorteio um!" 😈💜
+        </div>
+      </div>
+
+      <button class="random-btn" onclick="pickRandomDate()">
+        🎲 Sem ideia? Deixar a Kuromi escolher um rolê!
+      </button>
+
+      <div class="form-stack">
+        <div class="row">
+          <input
+            type="text"
+            id="dateIdea"
+            placeholder="Ideia de rolê ou restaurante..."
+          />
+          <button
+            class="add-btn"
+            style="background: #6a0dad"
+            onclick="addDate()"
+          >
+            +
+          </button>
+        </div>
+      </div>
+      <div id="dateList" class="plan-list"></div>
+    </div>
+
+    <!-- ABA 3: HELLO KITTY (METAS & DESEJOS) -->
+    <div id="tab-metas" class="card">
+      <div class="speech-bubble" style="border-color: #ff69b4">
+        <!-- Troque o src por "kitty.gif" ou "kitty.png" se salvar a imagem na pasta -->
+        <img
+          src="https://dicebear.com"
+          alt="Hello Kitty"
+          class="char-avatar"
+          style="border-color: #ff69b4"
+        />
+        <div id="kittySpeech">
+          "Cada sonho realizado juntos deixa a vida mais fofa!" 🎀✨
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-header">
+          <span>Sonhos Realizados</span>
+          <span id="progressText">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="form-stack">
+        <div class="row">
+          <input
+            type="text"
+            id="goalInput"
+            placeholder="Meta ou desejo juntos..."
+          />
+          <button
+            class="add-btn"
+            style="background: #ff69b4"
+            onclick="addGoal()"
+          >
+            +
+          </button>
+        </div>
+      </div>
+      <div id="goalList" class="plan-list"></div>
+    </div>
+
+    <!-- ABA 4: ASSISTIR JUNTOS (FILMES & SÉRIES) -->
+    <div id="tab-assistir" class="card">
+      <div class="speech-bubble" style="border-color: #e67e22">
+        <img
+          src="https://dicebear.com"
+          alt="Cinema"
+          class="char-avatar"
+          style="border-color: #e67e22"
+        />
+        <div id="watchSpeech">
+          "Pipoca pronta! O que vamos maratonar no nosso próximo sofá?" 🍿🎬
+        </div>
+      </div>
+
+      <div class="form-stack">
+        <div class="row">
+          <input
+            type="text"
+            id="watchInput"
+            placeholder="Filme, série ou anime..."
+          />
+          <button
+            class="add-btn"
+            style="background: #e67e22"
+            onclick="addWatch()"
+          >
+            +
+          </button>
+        </div>
+      </div>
+      <div id="watchList" class="plan-list"></div>
+    </div>
+
+    <!-- ABA 5: ANOTAÇÕES DE TRABALHO -->
+    <div id="tab-trabalho" class="card">
+      <div class="speech-bubble" style="border-color: #0d9488">
+        <img
+          src="https://dicebear.com"
+          alt="Trabalho"
+          class="char-avatar"
+          style="border-color: #0d9488"
+        />
+        <div id="workSpeech">
+          "Modo foco ativado! Anote aqui o que é importante para não esquecer."
+          💼📝
+        </div>
+      </div>
+
+      <div class="form-stack">
+        <input
+          type="text"
+          id="workNote"
+          placeholder="Anotação importante do trabalho..."
+        />
+        <div class="row">
+          <input
+            type="text"
+            id="workDetail"
+            placeholder="Prazo ou detalhe (Opcional)"
+          />
+          <button
+            class="add-btn"
+            style="background: #0d9488"
+            onclick="addWork()"
+          >
+            Anotar
+          </button>
+        </div>
+      </div>
+      <div id="workList" class="plan-list"></div>
+    </div>
+
+    <!-- MENU INFERIOR (5 ABAS) -->
+    <nav class="tab-bar">
+      <div
+        class="tab active"
+        onclick="
+          switchTab(
+            'viagens',
+            '#f0f4f8',
+            '#2c3e50',
+            '✈️ Próximas Viagens',
+            this,
+          )
+        "
+      >
+        <span>🐾</span>Viagens
+      </div>
+      <div
+        class="tab"
+        onclick="
+          switchTab('roles', '#f8f0fc', '#6a0dad', '😈 Próximos Rolês', this)
+        "
+      >
+        <span>💜</span>Rolês
+      </div>
+      <div
+        class="tab"
+        onclick="
+          switchTab('metas', '#fff0f5', '#ff69b4', '🎀 Metas & Desejos', this)
+        "
+      >
+        <span>✨</span>Metas
+      </div>
+      <div
+        class="tab"
+        onclick="
+          switchTab(
+            'assistir',
+            '#fef5e7',
+            '#e67e22',
+            '🍿 Assistir Juntos',
+            this,
+          )
+        "
+      >
+        <span>🎬</span>Assistir
+      </div>
+      <div
+        class="tab"
+        onclick="
+          switchTab('trabalho', '#f0fdfa', '#0d9488', '💼 Trabalho', this)
+        "
+      >
+        <span>📝</span>Trabalho
+      </div>
+    </nav>
+
+    <!-- Conexão com o arquivo JavaScript -->
+    <script src="script.js"></script>
+  </body>
+</html>
